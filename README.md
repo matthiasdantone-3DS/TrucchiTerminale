@@ -21,7 +21,10 @@ Raccolta di comandi e trucchi da terminale per **Linux** e **macOS**, spiegati c
 | --- | --- |
 | `index.html` | La pagina: hero con terminalino, «Prova tu», raccolta, scheda dettaglio |
 | `styles.css` | Stili, tema scuro, adattamento a schermi piccoli |
-| `js/data.js` | Categorie, 44 comandi (testo, esempi, opzioni, errori, regole di controllo) |
+| `js/data.js` | Categorie e inizio dell'elenco dei comandi |
+| `js/data-1.js` | Comandi: spostarsi tra cartelle, guardare i file, creare e modificare file |
+| `js/data-2.js` | Comandi: permessi, reti, processi e sistema |
+| `js/data-3.js` | Comandi divertenti e demo del terminalino della home |
 | `js/app.js` | Ricerca, filtri, schede, copia, animazioni, controllo di «Prova tu» |
 
 ## Provarlo in locale
