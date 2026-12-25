@@ -25,7 +25,8 @@ Raccolta di comandi e trucchi da terminale per **Linux** e **macOS**, spiegati c
 | `js/data-1.js` | Comandi: spostarsi tra cartelle, guardare i file, creare e modificare file |
 | `js/data-2.js` | Comandi: permessi, reti, processi e sistema |
 | `js/data-3.js` | Comandi divertenti e demo del terminalino della home |
-| `js/app.js` | Ricerca, filtri, schede, copia, animazioni, controllo di «Prova tu» |
+| `js/app.js` | Ricerca, filtri, schede, copia, animazioni, avvio |
+| `js/try.js` | Blocco «Prova tu»: controllo del comando scritto |
 
 ## Provarlo in locale
 
