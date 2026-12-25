@@ -1,8 +1,8 @@
 /* ============================================================
    Trucchi Terminale — logica dell'app
    Ricerca, filtro per categoria, schede dettaglio con tab,
-   copia comando, controllo del blocco "Prova tu" e animazioni.
-   Nessuna dipendenza esterna.
+   copia comando, animazioni del terminalino e avvio.
+   Il blocco "Prova tu" è in js/try.js. Nessuna dipendenza esterna.
    ============================================================ */
 (function () {
   "use strict";
@@ -15,8 +15,6 @@
   const BY_NAME = {};
   COMMANDS.forEach(c => { BY_NAME[c.name] = c; });
 
-  const TITLES = { ok: "Scritto bene!", warn: "Quasi giusto", error: "Da sistemare", unknown: "Comando non trovato" };
-  const ICONS = { ok: "✓", warn: "!", error: "✕", unknown: "?" };
   const PROMPT = { user: "matthias@buonarroti", path: "~/progetti" };
 
   /* ---------------- utilità ---------------- */
@@ -491,3 +489,51 @@
       if (current) handleCopy(this, current.syntax);
     });
   }
+
+  /* ---------------- avvio ---------------- */
+
+  /* funzioni condivise con js/try.js (blocco "Prova tu") */
+  window.TT = { esc, fmt, catOf, sleep, copyText, handleCopy, openModal };
+
+  function initMain() {
+    $("#stat-commands").textContent = String(COMMANDS.length);
+    $("#stat-cats").textContent = String(CATEGORIES.length);
+
+    renderChips();
+    renderGrid();
+
+    const search = $("#search");
+    search.addEventListener("input", () => {
+      state.q = search.value;
+      renderGrid();
+    });
+    $("#search-clear").addEventListener("click", () => {
+      state.q = "";
+      search.value = "";
+      renderGrid();
+      search.focus();
+    });
+    $("#chips").addEventListener("click", e => {
+      const b = e.target.closest("[data-cat]");
+      if (!b) return;
+      state.cat = b.dataset.cat;
+      renderChips();
+      renderGrid();
+    });
+    $("#grid").addEventListener("click", e => {
+      const copyBtn = e.target.closest("[data-copy]");
+      if (copyBtn) { handleCopy(copyBtn, copyBtn.dataset.copy); return; }
+      const openBtn = e.target.closest("[data-open]");
+      if (openBtn) { openModal(openBtn.dataset.open); return; }
+      const card = e.target.closest(".card");
+      if (card) openModal($(".card-title", card).dataset.open);
+    });
+    $("#empty-reset").addEventListener("click", resetFilters);
+
+    initModal();
+    runHero();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initMain);
+  else initMain();
+})();
