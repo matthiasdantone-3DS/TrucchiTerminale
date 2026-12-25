@@ -1,1 +1,162 @@
-__CONTENT_FROM_LOCAL_FILE__
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trucchi Terminale · comandi Linux e macOS spiegati con esempi</title>
+  <meta name="description" content="Raccolta di comandi da terminale per Linux e macOS: cosa fanno, sintassi, esempi veri, opzioni, errori comuni e un blocco Prova tu. Per il corso di informatica della 3DS Buonarroti di Trento.">
+  <meta name="theme-color" content="#070b16">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Ctext x='9' y='45' font-family='monospace' font-size='36' font-weight='700' fill='%234ade80'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#raccolta">Salta ai comandi</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="#top" aria-label="Trucchi Terminale, torna all'inizio">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span class="brand-name">Trucchi<span>Terminale</span></span>
+      </a>
+      <nav class="topnav" aria-label="Sezioni della pagina">
+        <a href="#prova-tu">Prova tu</a>
+        <a href="#raccolta">Comandi</a>
+        <a href="https://github.com/MatthiasDantone-3DS/TrucchiTerminale" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Corso di informatica · 3DS Buonarroti, Trento</p>
+          <h1 id="hero-title">Il terminale, <span class="hl">senza paura</span>.</h1>
+          <p class="lead">Una raccolta di comandi e trucchi per Linux e macOS. Per ognuno trovi a cosa serve, la sintassi, un esempio vero con quello che stampa il terminale, le opzioni utili e gli errori da evitare. Puoi leggere tutto anche senza un computer davanti.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#raccolta">Guarda i comandi</a>
+            <a class="btn btn-ghost" href="#prova-tu">Prova tu</a>
+          </div>
+          <dl class="stats">
+            <div><dt>Comandi</dt><dd id="stat-commands">44</dd></div>
+            <div><dt>Categorie</dt><dd id="stat-cats">7</dd></div>
+            <div><dt>Sistemi</dt><dd>Linux · macOS</dd></div>
+          </dl>
+        </div>
+        <div class="hero-term" aria-hidden="true">
+          <div class="term-bar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="term-title">matthias@buonarroti: ~/progetti</span>
+          </div>
+          <pre class="term-body" id="hero-term"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="try" id="prova-tu" aria-labelledby="try-title">
+      <div class="wrap">
+        <div class="try-card">
+          <div class="try-head">
+            <span class="try-badge">Prova tu</span>
+            <h2 id="try-title">Scrivi un comando: ti dico cosa fa e se è scritto bene</h2>
+            <p>Non è un terminale vero: il controllo legge quello che scrivi e lo confronta con i comandi di questa raccolta. Nessun file viene toccato.</p>
+          </div>
+          <form class="try-form" id="try-form" autocomplete="off" novalidate>
+            <label class="sr-only" for="try-input">Comando da controllare</label>
+            <span class="try-prompt" aria-hidden="true">$</span>
+            <input id="try-input" name="cmd" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder='Esempio: ls -la  oppure  grep -n "permessi" appunti.txt' aria-describedby="try-help">
+            <button class="btn btn-primary" type="submit">Controlla</button>
+          </form>
+          <p class="try-help" id="try-help">Premi Invio per controllare. La risposta arriva subito, anche mentre scrivi.</p>
+          <div class="try-chips" id="try-chips" role="group" aria-label="Comandi di esempio da provare"></div>
+          <div class="try-result" id="try-result" role="status" aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="collection" id="raccolta" aria-labelledby="col-title">
+      <div class="wrap">
+        <div class="col-head">
+          <h2 id="col-title">La raccolta</h2>
+          <p>Cerca per nome o per quello che vuoi fare. Filtra per categoria. Apri una scheda per vedere l'esempio animato.</p>
+        </div>
+        <div class="toolbar">
+          <div class="search">
+            <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+            <label class="sr-only" for="search">Cerca un comando per nome o per cosa fa</label>
+            <input id="search" type="search" placeholder="Cerca: nome, azione, argomento… (es. copiare, rete, permessi)" autocomplete="off" spellcheck="false">
+            <button class="search-clear" id="search-clear" type="button" aria-label="Cancella la ricerca" hidden>×</button>
+          </div>
+          <div class="chips" id="chips" role="group" aria-label="Filtra per categoria"></div>
+        </div>
+        <p class="count" id="count" aria-live="polite"></p>
+        <div class="grid" id="grid"></div>
+        <div class="empty" id="empty" hidden>
+          <p class="empty-title">Nessun comando trovato.</p>
+          <p id="empty-text">Prova con un'altra parola, per esempio «file», «rete» o «cowsay».</p>
+          <button class="btn btn-ghost" id="empty-reset" type="button">Mostra tutti i comandi</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <p>Fatto per il corso di informatica della <strong>3DS</strong> · Istituto Tecnico <strong>Buonarroti</strong>, Trento.</p>
+      <p>Nessun account, nessuna chiave, nessun dato inviato: tutto gira nel tuo browser. <a href="https://github.com/MatthiasDantone-3DS/TrucchiTerminale" target="_blank" rel="noopener">Codice su GitHub</a>.</p>
+    </div>
+  </footer>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <div class="modal-head">
+        <div class="modal-title-wrap">
+          <span class="modal-cat" id="modal-cat"></span>
+          <h2 id="modal-title" class="modal-title"></h2>
+        </div>
+        <button class="icon-btn" id="modal-close" type="button" data-close aria-label="Chiudi la scheda">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-short" id="modal-short"></p>
+        <div class="syntax-row">
+          <div class="syntax-box"><span class="syntax-label">Sintassi</span><code id="modal-syntax"></code></div>
+          <button class="btn btn-ghost btn-sm" id="modal-copy-syntax" type="button">Copia sintassi</button>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Dettagli del comando">
+          <button class="tab" role="tab" id="tab-esempio" aria-controls="panel-esempio" aria-selected="true" type="button">Esempio animato</button>
+          <button class="tab" role="tab" id="tab-opzioni" aria-controls="panel-opzioni" aria-selected="false" tabindex="-1" type="button">Opzioni utili</button>
+          <button class="tab" role="tab" id="tab-errori" aria-controls="panel-errori" aria-selected="false" tabindex="-1" type="button">Errori comuni</button>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="panel-esempio" aria-labelledby="tab-esempio">
+          <div class="term term-detail">
+            <div class="term-bar">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+              <span class="term-title" id="detail-term-title">terminale</span>
+              <button class="term-replay" id="replay" type="button" aria-label="Ripeti l'animazione">↻ Ripeti</button>
+            </div>
+            <pre class="term-body" id="detail-term" aria-label="Animazione: il comando viene scritto e sotto compare il risultato"></pre>
+          </div>
+          <div class="example-actions">
+            <button class="btn btn-primary btn-sm" id="copy-example" type="button">Copia il comando</button>
+            <span class="copy-note" id="copy-note" role="status" aria-live="polite"></span>
+          </div>
+          <p class="fine">Quello che vedi nel riquadro è l'esempio vero: la riga con <code>$</code> è il comando scritto da te, le righe sotto sono quello che il terminale stampa.</p>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="panel-opzioni" aria-labelledby="tab-opzioni" hidden>
+          <ul class="options" id="modal-options"></ul>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="panel-errori" aria-labelledby="tab-errori" hidden>
+          <div class="errors-box">
+            <h3>Attenzione a…</h3>
+            <p id="modal-errors"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
